@@ -1,0 +1,9 @@
+/* Off-screen container used while rendering a note for export. */
+.safe-pandoc-docx-render-host {
+  display: none;
+}
+
+/* Validation message shown under a path setting. */
+.safe-pandoc-setting-error {
+  color: var(--text-error);
+}
