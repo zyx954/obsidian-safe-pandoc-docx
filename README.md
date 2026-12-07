@@ -2,6 +2,8 @@
 
 Export the current note to a Word document (DOCX) with Pandoc, with embedded images resolved the same way your vault resolves them.
 
+![Screenshot](assets/screenshot.png)
+
 ## Requirements
 
 **Install [Pandoc](https://pandoc.org/installing.html) first.** This plugin does not bundle Pandoc; it runs the Pandoc executable installed on your computer. Desktop only.
