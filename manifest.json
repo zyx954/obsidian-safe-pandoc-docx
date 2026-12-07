@@ -1,7 +1,7 @@
 {
   "id": "safe-pandoc-docx",
   "name": "Safe Pandoc DOCX Export",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.5.0",
   "description": "Export the current note to DOCX with Pandoc, using the built-in Markdown renderer and link resolution so embedded images export correctly.",
   "author": "Marshall",

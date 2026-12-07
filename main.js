@@ -328,10 +328,10 @@ class SafePandocDocxPlugin extends Plugin {
         return;
       }
 
-      let stat = null;
+      let stat;
       try {
         stat = fs.statSync(trimmed);
-      } catch (error) {
+      } catch {
         problems.push({ name, value: trimmed, message: 'path does not exist' });
         return;
       }
@@ -468,7 +468,7 @@ class SafePandocDocxPlugin extends Plugin {
       if (typeof data.customCSSFile === 'string' && data.customCSSFile.trim()) {
         return { file: data.customCSSFile.trim(), source: 'obsidian-pandoc' };
       }
-    } catch (error) {
+    } catch {
       // The Pandoc plugin is optional; no fallback CSS when its settings cannot be read.
     }
 
@@ -489,7 +489,8 @@ class SafePandocDocxPlugin extends Plugin {
     for (const candidate of candidates) {
       try {
         return await fs.promises.readFile(candidate, 'utf8');
-      } catch (error) {
+      } catch {
+        // Not readable here; try the next candidate.
       }
     }
 
@@ -639,7 +640,7 @@ class SafePandocDocxSettingTab extends PluginSettingTab {
         let stat = null;
         try {
           stat = fs.statSync(value);
-        } catch (error) {
+        } catch {
           message = notFoundText(value);
         }
         if (!message && stat) {
@@ -755,7 +756,7 @@ function formatFileSize(bytes) {
 function formatLocalDateTime(date) {
   try {
     return date.toLocaleString('sv-SE', { hour12: false });
-  } catch (error) {
+  } catch {
     return date.toISOString();
   }
 }
@@ -863,7 +864,7 @@ function splitArgs(input) {
 function decodeURIComponentSafe(value) {
   try {
     return decodeURIComponent(value);
-  } catch (error) {
+  } catch {
     return value;
   }
 }
